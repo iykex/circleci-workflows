@@ -1,0 +1,87 @@
+{
+  "manifestVersion": 2,
+  "id": "circleci-workflows",
+  "name": "CircleCI Workflows",
+  "version": "0.1.0",
+  "description": "See CircleCI for the focused workspace: recent pipelines' workflows, Insights success rates and durations, job timelines, re-run, cancel and approve, and a live status in the status bar.",
+  "repository": "https://github.com/iykex/circleci-workflows",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "circleci-workflows",
+        "title": "CircleCI",
+        "icon": "zap",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "circleci-workflows.refresh",
+        "title": "CircleCI: Refresh status"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "ci-status",
+        "text": "CircleCI \u2026",
+        "icon": "zap",
+        "tooltip": "CircleCI status for this branch",
+        "command": "circleci-workflows.refresh"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "project",
+        "title": "Project slug override",
+        "description": "e.g. gh/owner/repo, bb/owner/repo, or circleci/<org-id>/<project-id> for GitHub App and GitLab projects. Leave empty to follow the focused workspace's origin remote.",
+        "type": "string",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "refreshSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often the status bar checks the current branch's latest pipeline.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 900
+      },
+      {
+        "key": "notify",
+        "title": "Notify when a workflow finishes or waits for approval",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}
