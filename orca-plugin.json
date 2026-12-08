@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "circleci-workflows",
   "name": "CircleCI Workflows",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See CircleCI for the focused workspace: recent pipelines' workflows, Insights success rates and durations, job timelines, re-run, cancel and approve, and a live status in the status bar.",
   "repository": "https://github.com/iykex/circleci-workflows",
   "engines": {
